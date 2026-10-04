@@ -162,6 +162,18 @@ public final class MyPage extends KineticPage {
 
 附属 GUI 代码不使用 `RenderSystem`，上面每个绘制方法都会自己设置好状态。
 
+### 空间有限的文字
+
+英文通常比中文宽得多，所以凡是放在固定空间里的文字（输入框前的标签、行内单元格、卡片标题、按钮旁的标题等），都必须带宽度限制绘制：
+
+- `g.scrollingText(text, x, y, maxW, argb, shadow)`：放得下时正常绘制；超宽时裁剪到 `maxW` 并匀速左右往返滚动。`scrollingTextCentered`、`scrollingTextRight` 分别对应居中和右对齐。
+- `maxW` 是到下一个元素之前的可用空间，而不是文字本身的宽度：控件前的标签取 `控件X - 标签X - 间距`。
+- 可能多行的文字用 `g.wrappedText`，并按 `KineticText.wrappedHeight` 预留高度。
+- 自绘的图文混排内容，在 `g.clipped(...)` 内按 `KineticText.scrollOffset(内容宽, 视口宽)` 平移，滚动节奏相同。
+- 普通的 `g.text` 只用于长度可控的文字（数字、固定的短符号），或独占整行的文字。
+
+`ui()` 提供的按钮、输入框、标签条、列表和对话框已经对自己的文字这样处理。
+
 `KineticTheme` 用来绘制主题元素：`panel`、`panelAlt`、`surface`、`stateSurface`、`button(g, x, y, w, h, text, hovered, active, error)`、`separator`、`gridFrame`、`itemSlot`、`itemGrid`、`selectionFlash`、`stateOutline`、`indicatorOutline/Fill/Color`、`colorSwatch`、`checkerboard`、`shadow`、`alphaText`、`hovering(...)`、`muted(text)`。调色板颜色从 `KineticTheme.current()` 获取：`text()`、`mutedText()`、`danger()`、`background()` 等。
 
 ## 7. 自绘列表：`KineticRowList`

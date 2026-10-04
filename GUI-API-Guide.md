@@ -162,6 +162,18 @@ Set the default with `.defaultText(...)` / `.defaultValue(...)`, or `.firstShown
 
 `RenderSystem` is not used in addon GUI code; every primitive sets up its own state.
 
+### Text with limited room
+
+English text is often much wider than Chinese, so any text that sits in a fixed space (a label before an input, a row cell, a card title, a header next to buttons) must be drawn with a width limit:
+
+- `g.scrollingText(text, x, y, maxW, argb, shadow)`: draws normally when it fits. When it is wider, it is clipped to `maxW` and scrolls back and forth at a steady speed. `scrollingTextCentered` and `scrollingTextRight` do the same centered or right-aligned.
+- `maxW` is the room up to the next element, not the text's own width: for a label before a control it is `controlX - labelX - gap`.
+- Text that may span several lines uses `g.wrappedText` and reserves the height from `KineticText.wrappedHeight`.
+- Self-drawn mixed content (text plus icons) shifts by `KineticText.scrollOffset(contentW, viewportW)` inside `g.clipped(...)`, with the same timing.
+- Plain `g.text` is only for text whose length you control (numbers, short fixed symbols) or that has the whole row to itself.
+
+Buttons, text fields, tabs, lists and dialogs from `ui()` already do this for their own labels.
+
 `KineticTheme` draws themed parts: `panel`, `panelAlt`, `surface`, `stateSurface`, `button(g, x, y, w, h, text, hovered, active, error)`, `separator`, `gridFrame`, `itemSlot`, `itemGrid`, `selectionFlash`, `stateOutline`, `indicatorOutline/Fill/Color`, `colorSwatch`, `checkerboard`, `shadow`, `alphaText`, `hovering(...)`, `muted(text)`. Palette colours come from `KineticTheme.current()`: `text()`, `mutedText()`, `danger()`, `background()`, ….
 
 ## 7. Lists you draw yourself: `KineticRowList`
