@@ -125,11 +125,14 @@ Controls are created only by the `KineticUi` passed to `build`. Every builder ac
 | Tab bar | `ui.tabBar(x, y, w, labels).tooltips(t).selected(i).onSelect(c)`; `.vertical()` | `KineticTabBar` |
 | Scrollable tab strip | `ui.tabStrip(x, y, w, tabs).pinnedLeading(p).selected(i).arrows(prev, next).onSelect(c)` | `KineticTabStrip` |
 | Lists | `ui.selectionList`, `itemSelectionList`, `actionList`, `itemActionList`, `multiActionList`, `toggleList`, `toggleActionList`, `multiToggleList` — `(x, y, w, h, items)` + `.selected(i)`, `.scrollOffset(rows)`, `.onSelect`, `.onAction`, `.onToggle` | `Kinetic*List` (`api.client.gui.widget.list`) |
+| ID lists | `.textRows()` on `selectionList` and `toggleList` draws plain striped 14 px rows instead of buttons, for biomes, damage types, attributes and other identifiers. Yellow = current choice; in toggle lists (multi-select) chosen rows are green. | same lists |
 | Item grid | `ui.itemGrid(x, y, w, h, density, items).scrollOffset(rows).onClick(c)` | `KineticItemGrid` |
 | Your own control | `ui.add(control)` | the control |
 | Remove a control | `ui().remove(control)` | |
 
 **Control method names.** Control interfaces use names that never collide with vanilla widget methods, because the 1.20.1 production JAR renames colliding methods: `controlX()`, `controlY()`, `controlWidth()`, `controlHeight()`, `moveControlX/Y`, `resizeControlWidth/Height`, `moveTo(x, y)`, `controlVisible()`/`setControlVisible`, `controlHovered()`, `controlFocused()`, `contains(x, y)`; text fields use `textValue()`/`setTextValue`, `onTextChange`, `limitTextLength`, `filterText`, `formatText`, `cursorIndex()`/`setCursorIndex`; sliders `setSliderValue`. `isEnabled/setEnabled/setActive` and `setTooltip(...)` keep their usual names.
+
+**Selection colours.** Yellow marks the current choice (`setSelected`). Green marks the chosen entries of a multi-select control: rows that are on in toggle lists, and buttons marked with `KineticButton.setPicked(true)`. The hovered row or control gets the blue hover outline.
 
 **Input text colours** are applied by the core; do not draw your own:
 

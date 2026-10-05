@@ -125,11 +125,14 @@ public final class MyPage extends KineticPage {
 | 标签栏 | `ui.tabBar(x, y, w, labels).tooltips(t).selected(i).onSelect(c)`；`.vertical()` | `KineticTabBar` |
 | 可滚动标签条 | `ui.tabStrip(x, y, w, tabs).pinnedLeading(p).selected(i).arrows(prev, next).onSelect(c)` | `KineticTabStrip` |
 | 列表 | `ui.selectionList`、`itemSelectionList`、`actionList`、`itemActionList`、`multiActionList`、`toggleList`、`toggleActionList`、`multiToggleList`，参数 `(x, y, w, h, items)`，加 `.selected(i)`、`.scrollOffset(rows)`、`.onSelect`、`.onAction`、`.onToggle` | `Kinetic*List`（`api.client.gui.widget.list`） |
+| ID 列表 | 在 `selectionList` 和 `toggleList` 上调用 `.textRows()`，以 14 像素条纹纯文字行代替按钮显示，用于群系、伤害类型、属性等 ID。黄色表示当前选择；开关列表（多选）中已选的行为绿色。 | 同上列表 |
 | 物品网格 | `ui.itemGrid(x, y, w, h, density, items).scrollOffset(rows).onClick(c)` | `KineticItemGrid` |
 | 自己的控件 | `ui.add(control)` | 该控件 |
 | 移除控件 | `ui().remove(control)` | |
 
 **控件的方法名。** 控件接口使用的方法名从不与原版控件方法重名，因为 1.20.1 的正式 JAR 会把重名的方法改名：`controlX()`、`controlY()`、`controlWidth()`、`controlHeight()`、`moveControlX/Y`、`resizeControlWidth/Height`、`moveTo(x, y)`、`controlVisible()`/`setControlVisible`、`controlHovered()`、`controlFocused()`、`contains(x, y)`；文本框使用 `textValue()`/`setTextValue`、`onTextChange`、`limitTextLength`、`filterText`、`formatText`、`cursorIndex()`/`setCursorIndex`；滑块使用 `setSliderValue`。`isEnabled/setEnabled/setActive` 和 `setTooltip(...)` 保持常用名称。
+
+**选中颜色。** 黄色表示当前选择（`setSelected`）。绿色表示多选控件中已选的项：开关列表中处于开启的行，以及调用 `KineticButton.setPicked(true)` 的按钮。光标所在的行或控件显示蓝色悬停边框。
 
 **输入框文字颜色**由核心统一处理，不要自己绘制：
 
