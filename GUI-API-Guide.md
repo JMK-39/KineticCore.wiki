@@ -132,7 +132,7 @@ Controls are created only by the `KineticUi` passed to `build`. Every builder ac
 
 **Control method names.** Control interfaces use names that never collide with vanilla widget methods, because the 1.20.1 production JAR renames colliding methods: `controlX()`, `controlY()`, `controlWidth()`, `controlHeight()`, `moveControlX/Y`, `resizeControlWidth/Height`, `moveTo(x, y)`, `controlVisible()`/`setControlVisible`, `controlHovered()`, `controlFocused()`, `contains(x, y)`; text fields use `textValue()`/`setTextValue`, `onTextChange`, `limitTextLength`, `filterText`, `formatText`, `cursorIndex()`/`setCursorIndex`; sliders `setSliderValue`. `isEnabled/setEnabled/setActive` and `setTooltip(...)` keep their usual names.
 
-**Selection colours.** Yellow marks the current choice (`setSelected`). Green marks the chosen entries of a multi-select control: rows that are on in toggle lists, and buttons marked with `KineticButton.setPicked(true)`. The hovered row or control gets the blue hover outline.
+**Selection colours.** Yellow marks the current choice (`setSelected`). Green marks the chosen entries of a multi-select control: rows that are on in toggle lists, and buttons marked with `KineticButton.setPicked(true)`, and checked `MenuItem.toggle` rows of context menus; use `MenuItem.choice` for a menu that picks one option, whose current option is yellow. The hovered row or control gets the blue hover outline.
 
 **Input text colours** are applied by the core; do not draw your own:
 

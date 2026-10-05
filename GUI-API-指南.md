@@ -132,7 +132,7 @@ public final class MyPage extends KineticPage {
 
 **控件的方法名。** 控件接口使用的方法名从不与原版控件方法重名，因为 1.20.1 的正式 JAR 会把重名的方法改名：`controlX()`、`controlY()`、`controlWidth()`、`controlHeight()`、`moveControlX/Y`、`resizeControlWidth/Height`、`moveTo(x, y)`、`controlVisible()`/`setControlVisible`、`controlHovered()`、`controlFocused()`、`contains(x, y)`；文本框使用 `textValue()`/`setTextValue`、`onTextChange`、`limitTextLength`、`filterText`、`formatText`、`cursorIndex()`/`setCursorIndex`；滑块使用 `setSliderValue`。`isEnabled/setEnabled/setActive` 和 `setTooltip(...)` 保持常用名称。
 
-**选中颜色。** 黄色表示当前选择（`setSelected`）。绿色表示多选控件中已选的项：开关列表中处于开启的行，以及调用 `KineticButton.setPicked(true)` 的按钮。光标所在的行或控件显示蓝色悬停边框。
+**选中颜色。** 黄色表示当前选择（`setSelected`）。绿色表示多选控件中已选的项：开关列表中处于开启的行，以及调用 `KineticButton.setPicked(true)` 的按钮，以及右键菜单中勾选的 `MenuItem.toggle` 行；只能选一项的菜单使用 `MenuItem.choice`，其当前选项为黄色。光标所在的行或控件显示蓝色悬停边框。
 
 **输入框文字颜色**由核心统一处理，不要自己绘制：
 
