@@ -45,7 +45,7 @@ Controls are created on the `KineticUi` passed to `build(KineticUi ui)`.
 | Secondary (muted) text | `KineticTheme.muted(text)`; never the gray `§7` / `§8` codes |
 | Input text cyan while unchanged, green once edited | builder `.defaultText(...)` / `.defaultValue(...)`, or `.firstShownTextAsDefault()` when the value is loaded after building |
 | Player-visible text | `KineticI18n.translatable(...)` with keys in `zh_cn` and `en_us` |
-| An F6 config page | `KTConfigPage.builder(...)` + `KTConfigApi.register(...)`; server-owned values `KTServerConfigSpec` |
+| An F6 config page | `KTConfigPage.builder(...)` + `KTConfigApi.register(...)`; server-owned values `KTServerConfigSpec`. If the client shows or uses server-managed values (tooltips, client effects), add `.mirrorOnJoin()` so each player loads them from the server on joining instead of using the local file; do not broadcast config edits to all players |
 | Network packets | `PacketChannel` (or `KineticNetwork.channel(...)`); compression `KineticCompression` |
 | Commands | `KineticCommands` (sub-commands under `/kt`); clickable help lines `CommandText.suggest(...)` |
 | Clickable chat text | `CommandText.clickToRun / clickToSuggest / clickToCopy / clickToOpenUrl` |
