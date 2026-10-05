@@ -330,6 +330,7 @@ private KineticCommandAssist assist;
 
 - `openItemSelector(cb)` / `openItemSelector(preset, cb)` / `openItemSelectorWithOptions(...)`
 - `openEntitySelector(...)`、`openItemListEditor(...)`、`openNbtEditor(initial, onSave)`、`openColorPicker(title, rgb, onApply)`、`openPalette(...)`
+- `openNbtEditor(initialText, problem, onSave)` 用同一编辑器编辑由你自己的规则检查的文本，例如 1.20.5+ 的物品数据组件（`[damage=5]`），界面与 Forge 上的 NBT 编辑器一致。`problem` 在可以保存时返回 `null`，否则返回要显示的错误；空白文本保存为 `""`。
 - `KineticCommandListEditor.open(getter, setter, pageId, entryId, text)`；`KineticCommandListEditor.action(...)` 为配置按钮提供 `Runnable`
 - `KineticSelectors.registerInventorySource(...)` 向物品选择器的背包标签页添加物品来源（例如其他模组的饰品栏）
 

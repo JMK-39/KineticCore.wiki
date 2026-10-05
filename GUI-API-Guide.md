@@ -330,6 +330,7 @@ private KineticCommandAssist assist;
 
 - `openItemSelector(cb)` / `openItemSelector(preset, cb)` / `openItemSelectorWithOptions(...)`
 - `openEntitySelector(...)`, `openItemListEditor(...)`, `openNbtEditor(initial, onSave)`, `openColorPicker(title, rgb, onApply)`, `openPalette(...)`
+- `openNbtEditor(initialText, problem, onSave)` opens the same editor for text your own rule checks, for example 1.20.5+ item components (`[damage=5]`), so the screen matches the NBT editor on Forge. `problem` returns `null` when the text can be saved, otherwise the error to show; blank text saves as `""`.
 - `KineticCommandListEditor.open(getter, setter, pageId, entryId, text)`; `KineticCommandListEditor.action(...)` gives a `Runnable` for config buttons
 - `KineticSelectors.registerInventorySource(...)` adds item sources (for example accessory slots from another mod) to the item selector's inventory tab
 
