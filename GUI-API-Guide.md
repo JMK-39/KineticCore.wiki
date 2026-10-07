@@ -130,6 +130,8 @@ Controls are created only by the `KineticUi` passed to `build`. Every builder ac
 | Your own control | `ui.add(control)` | the control |
 | Remove a control | `ui().remove(control)` | |
 
+**Item grid spacing.** `ItemGridDensity.COMPACT` uses 22 px slots, a 2 px gap between slots and 2 px of inner padding. Each cell repeats the single-slot texture. Keep the existing viewport size: its width determines the column count, and the new slot styling does not enlarge the grid or its panel.
+
 **Control method names.** Control interfaces use names that never collide with vanilla widget methods, because the 1.20.1 production JAR renames colliding methods: `controlX()`, `controlY()`, `controlWidth()`, `controlHeight()`, `moveControlX/Y`, `resizeControlWidth/Height`, `moveTo(x, y)`, `controlVisible()`/`setControlVisible`, `controlHovered()`, `controlFocused()`, `contains(x, y)`; text fields use `textValue()`/`setTextValue`, `onTextChange`, `limitTextLength`, `filterText`, `formatText`, `cursorIndex()`/`setCursorIndex`; sliders `setSliderValue`. `isEnabled/setEnabled/setActive` and `setTooltip(...)` keep their usual names.
 
 **Selection colours.** Yellow marks the current choice (`setSelected`). Green marks the chosen entries of a multi-select control: rows that are on in toggle lists, and buttons marked with `KineticButton.setPicked(true)`, and checked `MenuItem.toggle` rows of context menus; use `MenuItem.choice` for a menu that picks one option, whose current option is yellow. The hovered row or control gets the blue hover outline.
@@ -336,6 +338,8 @@ private KineticCommandAssist assist;
 - `openNbtEditor(initialText, problem, onSave)` opens the same editor for text your own rule checks, for example 1.20.5+ item components (`[damage=5]`), so the screen matches the NBT editor on Forge. `problem` returns `null` when the text can be saved, otherwise the error to show; blank text saves as `""`.
 - `KineticCommandListEditor.open(getter, setter, pageId, entryId, text)`; `KineticCommandListEditor.action(...)` gives a `Runnable` for config buttons
 - `KineticSelectors.registerInventorySource(...)` adds item sources (for example accessory slots from another mod) to the item selector's inventory tab
+
+The default item selector keeps its original viewport: 19 columns and 12 visible rows, with scrolling for the remaining items. The column count follows that viewport rather than expanding the panel. Forge 1.20.1, NeoForge 1.21.1 and NeoForge 26.1.2 use the same layout.
 
 Callbacks run while the picker closes; `build` runs again on the parent, so update state fields in the callback and let `build` recreate the controls.
 

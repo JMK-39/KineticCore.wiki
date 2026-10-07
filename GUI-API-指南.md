@@ -130,6 +130,8 @@ public final class MyPage extends KineticPage {
 | 自己的控件 | `ui.add(control)` | 该控件 |
 | 移除控件 | `ui().remove(control)` | |
 
+**物品网格间距。** `ItemGridDensity.COMPACT` 使用 22 像素格子，格子之间留 2 像素，网格内边距为 2 像素；每个格子重复使用单格贴图。保留原有视口大小，列数由视口宽度决定，新的槽位样式不会扩大网格或面板。
+
 **控件的方法名。** 控件接口使用的方法名从不与原版控件方法重名，因为 1.20.1 的正式 JAR 会把重名的方法改名：`controlX()`、`controlY()`、`controlWidth()`、`controlHeight()`、`moveControlX/Y`、`resizeControlWidth/Height`、`moveTo(x, y)`、`controlVisible()`/`setControlVisible`、`controlHovered()`、`controlFocused()`、`contains(x, y)`；文本框使用 `textValue()`/`setTextValue`、`onTextChange`、`limitTextLength`、`filterText`、`formatText`、`cursorIndex()`/`setCursorIndex`；滑块使用 `setSliderValue`。`isEnabled/setEnabled/setActive` 和 `setTooltip(...)` 保持常用名称。
 
 **选中颜色。** 黄色表示当前选择（`setSelected`）。绿色表示多选控件中已选的项：开关列表中处于开启的行，以及调用 `KineticButton.setPicked(true)` 的按钮，以及右键菜单中勾选的 `MenuItem.toggle` 行；只能选一项的菜单使用 `MenuItem.choice`，其当前选项为黄色。光标所在的行或控件显示蓝色悬停边框。
@@ -336,6 +338,8 @@ private KineticCommandAssist assist;
 - `openNbtEditor(initialText, problem, onSave)` 用同一编辑器编辑由你自己的规则检查的文本，例如 1.20.5+ 的物品数据组件（`[damage=5]`），界面与 Forge 上的 NBT 编辑器一致。`problem` 在可以保存时返回 `null`，否则返回要显示的错误；空白文本保存为 `""`。
 - `KineticCommandListEditor.open(getter, setter, pageId, entryId, text)`；`KineticCommandListEditor.action(...)` 为配置按钮提供 `Runnable`
 - `KineticSelectors.registerInventorySource(...)` 向物品选择器的背包标签页添加物品来源（例如其他模组的饰品栏）
+
+默认物品选择器保留原有视口：19 列、12 行，剩余物品可通过滚动浏览。列数按原视口决定，不会因此扩大面板。Forge 1.20.1、NeoForge 1.21.1 与 NeoForge 26.1.2 使用相同布局。
 
 回调在选择器关闭时运行，之后父页面的 `build` 会再次运行。所以在回调中更新状态字段，让 `build` 重新创建控件。
 
