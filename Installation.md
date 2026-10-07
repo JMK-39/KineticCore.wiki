@@ -6,13 +6,13 @@
 
 | Minecraft | Loader | Java | JAR |
 |---|---|---|---|
-| 1.20.1 | Forge 47.4.x | 21 | `kineticcore-forge-1.20.1-<version>.jar` |
+| 1.20.1 | Forge 47.4.x | 17 | `kineticcore-forge-1.20.1-<version>.jar` |
 | 1.21.1 | NeoForge 21.1.x | 21 | `kineticcore-neoforge-1.21.1-<version>.jar` |
 | 26.1.2 | NeoForge 26.1.2.x | 25 | `kineticcore-neoforge-26.1.2-<version>.jar` |
 
 There is one JAR per Minecraft version; put only the matching one in the `mods` folder. The version number is the release date: `26.10.3` means 3 October 2026.
 
-Note: the 1.20.1 JAR also needs Java 21; it does not start on Java 17.
+Each JAR is compiled with the Java version listed above: Java 17 for Forge 1.20.1, Java 21 for NeoForge 1.21.1, and Java 25 for NeoForge 26.1.2.
 
 ## Download
 

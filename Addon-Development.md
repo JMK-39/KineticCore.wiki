@@ -10,6 +10,8 @@ KineticCore gives addon mods one API for GUI, F6 configuration, networking and c
 2. Add it to the build as a mod dependency (ModDevGradle Legacy `modImplementation` for Forge 1.20.1, `implementation` for NeoForge), and declare the `kineticcore` dependency in `mods.toml` / `neoforge.mods.toml`.
 3. Each Minecraft version of an addon uses the KineticCore JAR of the same version; never mix them.
 
+Use a matching compiler toolchain and Java release target for each addon node: Java 17 for Forge 1.20.1, Java 21 for NeoForge 1.21.1, and Java 25 for NeoForge 26.1.2. KineticCore uses the same matrix; its Gradle daemon runs separately on Java 21.
+
 The public API is documented in the source Javadoc. Running `gradlew buildJavaDOC` in the KineticCore repository writes `javadoc/index.html` and a shareable archive to the project root.
 
 ## Which API to use
