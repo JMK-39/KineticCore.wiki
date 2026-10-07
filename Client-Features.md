@@ -41,9 +41,10 @@ Works on items inside containers too.
 |---|---|---|
 | `enable` | true | Remove old logs and crash reports when the game closes |
 | `errors_only` | false | Log only ERROR/FATAL lines |
-| `deduplication` | true | Log repeated consecutive lines once, with the repeat count |
 | `filtered_keywords` | | Lines containing these keywords are not logged at all; separate several with commas |
 | `max_logs` / `max_debug_logs` / `max_crash_reports` | 3 | How many old files of each kind to keep |
+
+Repeated log lines are kept individually. The obsolete `deduplication` setting is removed automatically when the configuration loads.
 
 ## Default client options
 
