@@ -130,7 +130,7 @@ public final class MyPage extends KineticPage {
 | 自己的控件 | `ui.add(control)` | 该控件 |
 | 移除控件 | `ui().remove(control)` | |
 
-**物品网格间距。** `ItemGridDensity.COMPACT` 使用 22 像素格子，格子之间留 2 像素，网格内边距为 2 像素。背景复用一张完整的 8×8 棋盘格贴图，横纵方向使用相同缩放倍率；标准槽位中的色块为 8×8，只绘制完整贴图，剩余空间留作内边距，不允许为填满长方形而拉伸或裁切。保留原有视口大小，列数由视口宽度决定。静态物品图标必须完整放入槽位，必要时减少行列数量；滚动视口可正常遮挡边缘的物品。原版容器与 JEI 配方背景保留自己的槽位。
+**物品网格间距。** `ItemGridDensity.COMPACT` 使用 22 像素格子，格子之间留 2 像素，网格内边距为 2 像素。背景复用一张完整的 8×8 棋盘格贴图，横纵方向使用相同缩放倍率；贴图包含 8 行、8 列逐像素交替的色块，不是 2×2 大色块。只绘制完整贴图，剩余空间留作内边距，不允许为填满长方形而拉伸或裁切。保留原有视口大小，列数由视口宽度决定。静态物品图标必须完整放入槽位，必要时减少行列数量；滚动视口可正常遮挡边缘的物品。原版容器与 JEI 配方背景保留自己的槽位。
 
 **控件的方法名。** 控件接口使用的方法名从不与原版控件方法重名，因为 1.20.1 的正式 JAR 会把重名的方法改名：`controlX()`、`controlY()`、`controlWidth()`、`controlHeight()`、`moveControlX/Y`、`resizeControlWidth/Height`、`moveTo(x, y)`、`controlVisible()`/`setControlVisible`、`controlHovered()`、`controlFocused()`、`contains(x, y)`；文本框使用 `textValue()`/`setTextValue`、`onTextChange`、`limitTextLength`、`filterText`、`formatText`、`cursorIndex()`/`setCursorIndex`；滑块使用 `setSliderValue`。`isEnabled/setEnabled/setActive` 和 `setTooltip(...)` 保持常用名称。
 
