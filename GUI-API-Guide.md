@@ -125,7 +125,7 @@ Controls are created only by the `KineticUi` passed to `build`. Every builder ac
 | Tab bar | `ui.tabBar(x, y, w, labels).tooltips(t).selected(i).onSelect(c)`; `.vertical()` | `KineticTabBar` |
 | Scrollable tab strip | `ui.tabStrip(x, y, w, tabs).pinnedLeading(p).selected(i).arrows(prev, next).onSelect(c)` | `KineticTabStrip` |
 | Lists | `ui.selectionList`, `itemSelectionList`, `actionList`, `itemActionList`, `multiActionList`, `toggleList`, `toggleActionList`, `multiToggleList` — `(x, y, w, h, items)` + `.selected(i)`, `.scrollOffset(rows)`, `.onSelect`, `.onAction`, `.onToggle` | `Kinetic*List` (`api.client.gui.widget.list`) |
-| ID lists | `.textRows()` on `selectionList` and `toggleList` draws plain striped 14 px rows instead of buttons, for biomes, damage types, attributes and other identifiers. Yellow = current choice; in toggle lists (multi-select) chosen rows are green. | same lists |
+| ID lists | `.textRows()` on `selectionList` and `toggleList` draws plain striped 14 px rows instead of buttons, for biomes, damage types, attributes and other identifiers. The API keeps 2 px between rows; gaps do not select a row. Yellow = current choice; in toggle lists (multi-select) chosen rows are green. | same lists |
 | Item grid | `ui.itemGrid(x, y, w, h, density, items).scrollOffset(rows).onClick(c)` | `KineticItemGrid` |
 | Your own control | `ui.add(control)` | the control |
 | Remove a control | `ui().remove(control)` | |
