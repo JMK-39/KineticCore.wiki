@@ -125,7 +125,7 @@ public final class MyPage extends KineticPage {
 | 标签栏 | `ui.tabBar(x, y, w, labels).tooltips(t).selected(i).onSelect(c)`；`.vertical()` | `KineticTabBar` |
 | 可滚动标签条 | `ui.tabStrip(x, y, w, tabs).pinnedLeading(p).selected(i).arrows(prev, next).onSelect(c)` | `KineticTabStrip` |
 | 列表 | `ui.selectionList`、`itemSelectionList`、`actionList`、`itemActionList`、`multiActionList`、`toggleList`、`toggleActionList`、`multiToggleList`，参数 `(x, y, w, h, items)`，加 `.selected(i)`、`.scrollOffset(rows)`、`.onSelect`、`.onAction`、`.onToggle` | `Kinetic*List`（`api.client.gui.widget.list`） |
-| ID 列表 | 在 `selectionList` 和 `toggleList` 上调用 `.textRows()`，以 14 像素条纹纯文字行代替按钮显示，用于群系、伤害类型、属性等 ID。API 统一保留 2 像素行间隔，点击间隔不会选中条目。黄色表示当前选择；开关列表（多选）中已选的行为绿色。 | 同上列表 |
+| ID 列表 | 在 `selectionList` 和 `toggleList` 上调用 `.textRows()`，以 14 像素条纹纯文字行代替按钮显示，用于群系、伤害类型、属性等 ID。API 统一保留 2 像素行间隔，点击间隔不会选中条目。黄色边框表示当前选择，绿色边框表示已选的多选行；选中时保留组件原有文字颜色。 | 同上列表 |
 | 物品网格 | `ui.itemGrid(x, y, w, h, density, items).scrollOffset(rows).onClick(c)` | `KineticItemGrid` |
 | 自己的控件 | `ui.add(control)` | 该控件 |
 | 移除控件 | `ui().remove(control)` | |
