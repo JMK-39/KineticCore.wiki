@@ -13,6 +13,7 @@ KineticCore is the core mod of the Kinetic series. It ships gameplay and client 
 - [Custom Spawn](Custom-Spawn) — choose new worlds' spawn by dimension, biome or structure
 - [First-Join Rewards](First-Join-Rewards) — items, equipment and commands for new players
 - [World Init Commands](World-Init-Commands) — commands run when a world is loaded for the first time
+- [Data Pack Loading Recovery](Data-Pack-Recovery) — locate loading errors and temporarily retry a singleplayer world
 - [Item Text Syntax](Item-Text-Syntax) — how items are written in configs on each version
 - [Client Features](Client-Features) — compact status effects, FPS/TPS HUDs, copying items, log cleaning and more
 - [Gameplay Tweaks](Gameplay-Tweaks) — PVP protection, despawning, void damage, attribute ranges, network limits and more
@@ -39,6 +40,7 @@ KineticCore 是 Kinetic 系列的核心模组：自带一组玩法与客户端�
 - [自定义出生点](自定义出生点) — 按维度、群系、结构选择新世界出生点
 - [首次进入奖励](首次进入奖励) — 新玩家的物品、装备与指令
 - [世界初始化指令](世界初始化指令) — 新存档首次加载时执行的指令
+- [数据包加载防护](数据包加载防护) — 定位加载错误，暂时跳过错误包并重试单人存档
 - [物品文本写法](物品文本写法) — 各版本配置中物品的写法
 - [界面与客户端功能](界面与客户端功能) — 紧凑状态效果、FPS/TPS HUD、复制物品、日志清理等
 - [游戏机制调整](游戏机制调整) — PVP 保护、生物消失、虚空伤害、属性范围、网络容量等
