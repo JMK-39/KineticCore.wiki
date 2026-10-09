@@ -10,6 +10,8 @@ Server operators can toggle their own flight with `/kt flight on|off|toggle`. Ad
 - **Left Shift** is the speed modifier.
 - In creative, **Alt + K** toggles noclip: you pass through blocks and keep your standing eye height.
 
+Entering creative mode shows flight speed and noclip tips. Click **[Click to dismiss tips]** at the end of the message to stop receiving these tutorials in this world. This is a personal preference: it survives respawning and rejoining, and does not affect other players or other worlds. You can also run `/kt flight tips off` without operator permissions.
+
 ## Superman flight
 
 When you have the Superman-flight ability:
