@@ -389,3 +389,7 @@ For a `STRING_LIST` row, call `builder.listEditor(entryId, (title, initial, appl
 Place the Back button at the upper left of an editor. If the existing header has no room, use the lower left. Keep its behavior the same as Escape and retain unsaved-change confirmations. Bound adjacent titles and leave at least two GUI pixels between controls.
 
 Item search index notifications update the percentage at the end of the loading message and replace it with the completion message and item count. Reusing a toast ID updates its text and expiration without restarting the animation. Client world, screen, player and connection queries are safe before Minecraft initializes and return their unavailable state.
+
+`ui.itemButton` includes the API checkerboard behind its 1.0-scale item icon. Custom workstation cards should call `KineticTheme.itemSlot` before drawing their icons. Native player-inventory and workstation recipe backgrounds keep their own slots. Back labels use white text.
+
+Plain text choice rows include an outline in their normal state. Keep two GUI pixels between rows; selection changes the outline while retaining the component's text colors.
