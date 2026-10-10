@@ -32,6 +32,18 @@ All config files are in `config/kineticcore/`.
 | `ui_client.toml` | Mouse wheel scroll speed in Kinetic screens |
 | `defaultoptions.txt` | Defaults for new game option files (exported from the config center) |
 
+## Data pack and resource pack directories
+
+Custom data loaded by KineticCore is under `config/kineticcore/datapack/`:
+
+| Path | Contents |
+|---|---|
+| `data/` | Custom data packs; **Open core data packs** on the failure page opens this directory. |
+| `resources/` | Custom client resources, such as translations and textures. |
+| `pack_order.toml` | Data pack and resource pack loading order. |
+
+A world's own data packs are in its `datapacks/` directory. When singleplayer loading fails, you can read the pack and file diagnosis, locate the file or archive, and temporarily retry without the identified faulty local packs. Leaving and reopening the world loads the original packs again. Dedicated servers report errors in their logs only. See [Data Pack Recovery](Data-Pack-Recovery).
+
 ## Startup feature switches
 
 `startup_features.toml` (also F6 → Startup feature switches) turns whole features off; changes need a restart. Features that can be switched off include:
