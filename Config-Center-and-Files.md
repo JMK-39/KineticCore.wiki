@@ -45,3 +45,5 @@ All config files are in `config/kineticcore/`.
 - Larger network protocol limits, attribute range extension
 
 Modpack makers can switch off a KineticCore feature here when another mod already provides the same thing.
+
+Numeric controls use short, fixed-width fields. List-edit buttons also keep a fixed width; long text scrolls within the control.

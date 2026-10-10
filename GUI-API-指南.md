@@ -354,6 +354,8 @@ private KineticCommandAssist assist;
 
 配置页本身用 `KTConfigPage.builder(...)` 描述，并通过 `KTConfigApi.register(...)` 注册；服务端权威的数值使用 `KTServerConfigSpec`。
 
+为已添加的 `STRING_LIST` 配置项调用 `builder.listEditor(entryId, (title, initial, apply) -> ...)`，可绑定可视化规则编辑器。`initial` 是不可变草稿；仅点击“应用”时调用 `apply.accept(updatedList)`，取消时不调用。最终保存、校验和服务器权限仍由配置页处理。KineticCore 26.10.10.1 起，单独配置页 `openPage(...)` 与模组总配置页 `openOwner(...)` 都支持此入口。
+
 ## 15. 事件、提示框与世界标签
 
 - `KineticClientEvents.onHudRender(stage, (KineticGraphics g, float pt) -> …)` 在 HUD 上绘制。

@@ -354,6 +354,8 @@ Callbacks run while the picker closes; `build` runs again on the parent, so upda
 
 Config pages themselves are described with `KTConfigPage.builder(...)` and registered with `KTConfigApi.register(...)`; server-owned values use `KTServerConfigSpec`.
 
+For a `STRING_LIST` row, call `builder.listEditor(entryId, (title, initial, apply) -> ...)` after adding the row. The editor receives an immutable initial draft; call `apply.accept(updatedList)` only on Apply, and leave it untouched on Cancel. The config page owns final saving, validation and server permissions. The hook works in both `openPage(...)` and `openOwner(...)`, from KineticCore 26.10.10.1.
+
 ## 15. Events, tooltips and world labels
 
 - `KineticClientEvents.onHudRender(stage, (KineticGraphics g, float pt) -> …)` draws on the HUD.
