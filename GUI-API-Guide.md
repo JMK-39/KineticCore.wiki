@@ -383,3 +383,9 @@ For a `STRING_LIST` row, call `builder.listEditor(entryId, (title, initial, appl
 **Final-JAR check (1.20.1).** The 1.20.1 production JAR renames methods that collide with vanilla names, so a passing `compileJava` is not enough. Copy `gradle/KineticReobfCheck.java` and `gradle/kinetic-addon-reobf-verification.gradle`, apply the script before the `dependencies` block, and add a `kineticCoreReobf` dependency on the same KineticCore JAR as the core dependency. `gradlew build` then runs `checkKineticReobfRefs`: every reference from the addon JAR into KineticCore must resolve in the released core JAR (`-Pkineticcore_jar=<path>` tests against a local build). Manual run: `java gradle/KineticReobfCheck.java addon <kineticcore.jar> <addon.jar>`.
 
 **In-game test for each page:** open and close with Escape and Back; resize the window (tests that `build` is repeatable); open a child page or selector and return; scroll lists with the wheel and by dragging the thumb; hover the thumb for half a second (hint) and middle-click it (jump and flash); tooltips, context menus and dialogs; GUI scale 1–4 and a 4K window.
+
+### Back navigation
+
+Place the Back button at the upper left of an editor. If the existing header has no room, use the lower left. Keep its behavior the same as Escape and retain unsaved-change confirmations. Bound adjacent titles and leave at least two GUI pixels between controls.
+
+Item search index notifications update the percentage at the end of the loading message and replace it with the completion message and item count. Reusing a toast ID updates its text and expiration without restarting the animation. Client world, screen, player and connection queries are safe before Minecraft initializes and return their unavailable state.

@@ -383,3 +383,9 @@ private KineticCommandAssist assist;
 **最终 JAR 检查（1.20.1）。** 1.20.1 的正式 JAR 会把与原版重名的方法改名，所以 `compileJava` 通过还不够。复制 `gradle/KineticReobfCheck.java` 和 `gradle/kinetic-addon-reobf-verification.gradle`，在 `dependencies` 之前应用这个脚本，并添加一个指向同一个 KineticCore JAR 的 `kineticCoreReobf` 依赖。之后 `gradlew build` 会运行 `checkKineticReobfRefs`：附属 JAR 中每个指向 KineticCore 的引用都必须能在发布的核心 JAR 中找到（`-Pkineticcore_jar=<路径>` 可以用本地构建的核心测试）。也可以手动运行：`java gradle/KineticReobfCheck.java addon <kineticcore.jar> <addon.jar>`。
 
 **每个页面的游戏内测试：** 用 Escape 和返回按钮打开、关闭；调整窗口大小（检验 `build` 可重复执行）；打开子页面或选择器再返回；用滚轮和拖动滑块滚动列表；鼠标在滑块上停留半秒（提示）以及中键点击滑块（跳转与闪烁）；提示框、右键菜单和对话框；GUI 缩放 1–4 以及 4K 窗口。
+
+### 返回导航
+
+编辑页的返回按钮优先放在左上角；现有顶栏放不下时放在左下角。按钮与 Esc 使用相同的返回行为，并保留未保存修改的确认提示。相邻标题需要限制可用宽度，控件之间至少保留 2 个 GUI 像素间距。
+
+物品搜索索引提示在同一条消息末尾更新百分比，完成时改为完成提示和物品数量，不再显示百分比。相同 ID 的提示更新文字和显示期限，保留当前动画位置，不再重新淡入。Minecraft 尚未初始化时，客户端世界、界面、玩家和连接查询返回不可用状态，可安全用于附属启动阶段。
