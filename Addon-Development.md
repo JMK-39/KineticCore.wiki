@@ -90,3 +90,9 @@ The API is the same on every version except where Minecraft itself changed.
 ## Build rule scripts
 
 `gradle/kinetic-addon-architecture.gradle` from the KineticCore repository can be copied into an addon and applied with `apply from`, so that addon code going around the GUI API fails to compile. `gradle/kinetic-addon-reobf-verification.gradle` checks the reobfuscated JAR of 1.20.1 addons. The rules are explained in the [GUI API Guide](GUI-API-Guide).
+
+## Config-path migration in 26.11.24
+
+Use the public `KineticPaths.migrateConfigFile(legacyRelativePath, targetRelativePath)` or `migrateConfigDirectory(...)` before loading settings or creating defaults. Paths are relative to the game's `config/` directory and must remain inside it. An existing destination takes precedence while both conflicting files are retained; directory migration also retains collisions. Failures throw an unchecked exception: handle/report the error before any later default-file write.
+
+For non-world-specific TOML registered through Core, declaring `kineticcore/<modid>/<filename>` migrates the old `kineticcore/<filename>`. Renamed historical aliases and custom JSON files still require an explicit addon migration. Shared data-pack directories retain their shared ownership.

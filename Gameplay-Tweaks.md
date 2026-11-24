@@ -2,7 +2,7 @@
 
 # Gameplay Tweaks
 
-These settings are in `config/kineticcore/general.toml` and can also be changed in F6.
+These settings are in `config/kineticcore/core/general_mechanics.toml` and can also be changed in F6.
 
 ## PVP protection
 
@@ -30,12 +30,12 @@ Bee behaviour, size and rendering are also fixed (death flip angle, spawn state 
 
 ## Throwable spawn eggs
 
-After toggling throwing with **Alt + O**, spawn eggs can be thrown like snowballs and spawn their mob at a safe spot where they land; hitting a spawner changes the spawner's mob. Speed and spread are set in `spawnegg.toml`.
+After toggling throwing with **Alt + O**, spawn eggs can be thrown like snowballs and spawn their mob at a safe spot where they land; hitting a spawner changes the spawner's mob. Speed and spread are set in `spawn_eggs.toml`.
 
 ## Attribute ranges
 
-`attributes.toml` changes the minimum and maximum of every attribute (for example a higher attack damage cap). An entry only applies after its `enabled` is set to `true`. Attributes of newly installed mods are added to the file automatically; set `enable_auto_registry_scan` to `false` to stop the file from being rewritten.
+`attribute_overrides.toml` changes the minimum and maximum of every attribute (for example a higher attack damage cap). An entry only applies after its `enabled` is set to `true`. Attributes of newly installed mods are added to the file automatically; set `enable_auto_registry_scan` to `false` to stop the file from being rewritten.
 
 ## Network limits
 
-`network.toml` raises the limits on packet size, NBT size, string length, timeout and so on, which avoids "packet too large" disconnects in big modpacks. Every entry lists the vanilla default and the allowed range; out-of-range values reset to the default. Server and clients need the same settings.
+`network_limits.toml` raises the limits on packet size, NBT size, string length, timeout and so on, which avoids "packet too large" disconnects in big modpacks. Every entry lists the vanilla default and the allowed range; out-of-range values reset to the default. Server and clients need the same settings.

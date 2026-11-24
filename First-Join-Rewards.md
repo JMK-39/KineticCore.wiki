@@ -2,7 +2,7 @@
 
 # First-Join Rewards
 
-Gives items and equipment and runs commands when a new player joins a world for the first time. The settings are in `config/kineticcore/player.toml` and can also be edited in F6.
+Gives items and equipment and runs commands when a new player joins a world for the first time. The settings are in `config/kineticcore/core/player_first_join.toml` and can also be edited in F6.
 
 ## Who gets them
 

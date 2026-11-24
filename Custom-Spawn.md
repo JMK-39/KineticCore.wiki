@@ -4,7 +4,7 @@
 
 Chooses the spawn point of new worlds: you can limit it to dimensions, biomes or structures (by default players start in a village). Personal spawn points set with beds and respawn anchors are not affected.
 
-The settings are in `config/kineticcore/setspawn.toml`, and can be edited with the dedicated editors under F6 → World spawn.
+The settings are in `config/kineticcore/core/spawn_location.toml`, and can be edited with the dedicated editors under F6 → World spawn.
 
 ## Rule priority
 

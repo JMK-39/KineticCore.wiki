@@ -12,25 +12,48 @@ Press **F6** in game to open the config center. Almost every setting can be chan
 
 ## Config files
 
-All config files are in `config/kineticcore/`.
+From **26.11.24**, Core-owned settings are in **`config/kineticcore/core/`**. The filenames below are relative to that directory. Updated add-ons keep their own settings in `config/kineticcore/<modid>/`; already organized directories such as `config/modrefinery/` stay where they are.
 
 | File | Contents |
 |---|---|
-| `general.toml` | Gameplay: PVP protection, entity fixer, always edible, farmland protection, fast cobweb breaking, worlds to the recycle bin, creative void immunity, recipe book removal, death XP, mob despawning, void damage |
-| `setspawn.toml` | Custom spawn, see [Custom Spawn](Custom-Spawn) |
-| `player.toml` | First-join rewards, see [First-Join Rewards](First-Join-Rewards) |
-| `world_init.toml` | World init commands, see [World Init Commands](World-Init-Commands) |
-| `spawnegg.toml` | Throwable spawn eggs |
-| `attributes.toml` | Attribute range limits, see [Gameplay Tweaks](Gameplay-Tweaks) |
-| `network.toml` | Network limits and timeout, see [Gameplay Tweaks](Gameplay-Tweaks) |
+| `general_mechanics.toml` | Gameplay: PVP protection, entity fixer, always edible, farmland protection, fast cobweb breaking, worlds to the recycle bin, creative void immunity, recipe book removal, death XP, mob despawning, void damage |
+| `spawn_location.toml` | Custom spawn, see [Custom Spawn](Custom-Spawn) |
+| `player_first_join.toml` | First-join rewards, see [First-Join Rewards](First-Join-Rewards) |
+| `world_initialization.toml` | World init commands, see [World Init Commands](World-Init-Commands) |
+| `spawn_eggs.toml` | Throwable spawn eggs |
+| `attribute_overrides.toml` | Attribute range limits, see [Gameplay Tweaks](Gameplay-Tweaks) |
+| `network_limits.toml` | Network limits and timeout, see [Gameplay Tweaks](Gameplay-Tweaks) |
 | `startup_features.toml` | Startup feature switches (see below) |
 | `log_cleaner.toml` | Log cleaning and filtering |
 | `mini_effects_client.toml` | Compact status effects |
 | `super_flight_client.toml` | The remembered Superman-flight target speed |
 | `fps_client.toml` / `tps_client.toml` | FPS and TPS/MSPT HUDs |
-| `startup.toml` | Startup time and logged-in account display |
+| `startup_screen_client.toml` | Startup time and logged-in account display |
 | `ui_client.toml` | Mouse wheel scroll speed in Kinetic screens |
-| `defaultoptions.txt` | Defaults for new game option files (exported from the config center) |
+| `default_client_options.txt` | Defaults for new game option files (exported from the config center) |
+| `item_creator_presets.json` | Potion and spawn-egg presets saved on this client |
+
+## Upgrading from earlier config paths
+
+The owning module migrates its legacy file before reading settings. A normal successful migration moves the existing file, so the old path disappears. Existing custom values are read from the moved file.
+
+| Earlier path under `config/kineticcore/` | New path under `config/kineticcore/core/` |
+|---|---|
+| `general.toml` | `general_mechanics.toml` |
+| `setspawn.toml` | `spawn_location.toml` |
+| `player.toml` | `player_first_join.toml` |
+| `world_init.toml` | `world_initialization.toml` |
+| `spawnegg.toml` | `spawn_eggs.toml` |
+| `attributes.toml` | `attribute_overrides.toml` |
+| `network.toml` | `network_limits.toml` |
+| `startup.toml` | `startup_screen_client.toml` |
+| `defaultoptions.txt` | `default_client_options.txt` |
+
+Other Core files listed above keep their basenames when moving into `core/`. Migration happens when the corresponding module loads; a disabled module may not have migrated its optional file yet.
+
+If both old and new files exist, the **new file takes precedence** and the old one is retained with a warning. Compare the two before cleaning up: automatic migration does not merge conflicting settings or overwrite the destination. Directory migration preserves conflicting files too. A migration error is reported instead of silently replacing that file with defaults.
+
+Shared data paths retain their ownership: `config/kineticcore/datapack/` and its `data/`, `resources/`, and `pack_order.toml` stay shared. A world's `datapacks/` also stays in that world. Move only paths documented for the owning module; do not move the entire shared folder into `core/`.
 
 ## Data pack and resource pack directories
 
