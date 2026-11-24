@@ -10,9 +10,27 @@ KineticCore gives addon mods one API for GUI, F6 configuration, networking and c
 2. Add it to the build as a mod dependency (ModDevGradle Legacy `modImplementation` for Forge 1.20.1, `implementation` for NeoForge), and declare the `kineticcore` dependency in `mods.toml` / `neoforge.mods.toml`.
 3. Each Minecraft version of an addon uses the KineticCore JAR of the same version; never mix them.
 
-Use a matching compiler toolchain and Java release target for each addon node: Java 17 for Forge 1.20.1, Java 21 for NeoForge 1.21.1, and Java 25 for NeoForge 26.1.2. KineticCore uses the same matrix; its Gradle daemon runs separately on Java 21.
+## Build KineticCore and generate API documentation
 
-The public API is documented in the source Javadoc. Running `gradlew buildJavaDOC` in the KineticCore repository writes `javadoc/index.html` and a shareable archive to the project root.
+Run the repository's **Gradle 9.8.0** wrapper on **Java 21**. The Minecraft compilation toolchains are Java 17 for Forge 1.20.1, Java 21 for NeoForge 1.21.1, and Java 25 for NeoForge 26.1.2.
+
+Stonecutter keeps the active node's source in `src/`. The checked-in active node is `1.20.1-forge`. In your IDE, use the desired version's task in the **stonecutter** task group to switch before editing or generating that version's API documentation.
+
+Run these commands from the KineticCore repository root in Windows PowerShell.
+
+```powershell
+.\gradlew.bat buildJavaDOC
+.\gradlew.bat apiSourceZip
+```
+
+- `buildJavaDOC` generates `javadoc/index.html` and writes `KineticCore-javadoc-<version>.zip` in the repository root.
+- `apiSourceZip` generates the same Javadoc and writes `build/distributions/KineticCore-api-sources-<version>.zip`. It contains the active node's `dev.xyat.kineticcore.api` sources, `README.md`, and `javadoc/`.
+
+Both tasks use the active node. Run either task explicitly when you need its output.
+
+For local JARs, `.\gradlew.bat buildAll` builds and checks every enabled node. To build one target, run `.\gradlew.bat :1.20.1-forge:build`, `.\gradlew.bat :1.21.1-neoforge:build`, or `.\gradlew.bat :26.1.2-neoforge:build`. The build writes `kineticcore-<loader>-<minecraft>-<version>.jar` to the configured `output_mods_dir`. To collect all three in a repository-relative directory, pass `-Poutput_mods_dir=build/release`.
+
+GitHub Actions runs **Build and publish mod** when a push to `master` changes one of the workflow's watched source or build paths. It runs `buildAll` and publishes the game JARs to GitHub Releases. **Manual Mod Release** can be dispatched with a specific `mod_version` in `YY.M.D` or `YY.M.D.revision` format. The workflows publish release JARs. Generate and distribute the API ZIPs with the documentation tasks above. [Automatic release workflow](https://github.com/JMK-39/KineticCore/blob/master/.github/workflows/auto-release.yml) · [Manual release workflow](https://github.com/JMK-39/KineticCore/blob/master/.github/workflows/manual-release.yml)
 
 ## Which API to use
 
