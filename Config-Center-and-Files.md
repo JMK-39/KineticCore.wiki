@@ -2,6 +2,16 @@
 
 # Config Center and Config Files
 
+### Find an addon in the shared F6 menu
+
+Press F6 to open the shared configuration center. Switch between its two layouts, then type TextStudio and open the matching module directly from the results.
+
+![Switching the F6 configuration layout, searching for TextStudio and opening its module settings](https://raw.githubusercontent.com/wiki/JMK-39/KineticCore/media/tutorials-20261126/en.gif)
+
+#### Narrated walkthrough
+
+https://github.com/user-attachments/assets/eccf966a-b432-4862-80fc-353d85fac637
+
 ## F6 config center
 
 Press **F6** in game to open the config center. Almost every setting can be changed there; hovering over an option shows its description.
