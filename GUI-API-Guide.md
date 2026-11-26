@@ -6,6 +6,12 @@ KineticCore's client GUI API lets an addon build screens without touching vanill
 
 All types live under `dev.xyat.kineticcore.api.client.gui` unless stated otherwise.
 
+**In-game demo**
+
+`KineticStructureView` provides an interactive 3D structure preview for addon pages. Drag inside the preview to inspect the house from another angle. This recording captures one continuous drag in Minecraft 1.21.1 NeoForge.
+
+![Continuous in-game capture of dragging a three-dimensional structure preview](https://raw.githubusercontent.com/wiki/JMK-39/KineticCore/media/showcase-20261126/en/core-3d-motion.gif)
+
 ## 1. Rules for addon GUI code
 
 - Never import `dev.xyat.kineticcore.internal.*`; it is not part of the API and changes without notice.

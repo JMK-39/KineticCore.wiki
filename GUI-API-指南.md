@@ -6,6 +6,12 @@ KineticCore 的客户端 GUI API 让附属不必直接接触原版 `Screen`、`G
 
 除特别说明外，所有类型都在 `dev.xyat.kineticcore.api.client.gui` 下。
 
+**游戏内演示**
+
+`KineticStructureView` 为附属页面提供可交互的 3D 结构预览。在预览区拖拽可从另一侧观察结构。动图记录了 Minecraft 1.21.1 NeoForge 中的一次连续拖拽。
+
+![拖拽旋转三维结构预览的游戏内连续实拍](https://raw.githubusercontent.com/wiki/JMK-39/KineticCore/media/showcase-20261126/zh/core-3d-motion.gif)
+
 ## 1. 附属 GUI 代码的规则
 
 - 不要 import `dev.xyat.kineticcore.internal.*`：它不属于 API，随时可能变化。
