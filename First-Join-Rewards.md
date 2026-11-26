@@ -22,7 +22,7 @@ So testing in an old world you have already played in gives nothing; create a ne
 
 If an item in the config is wrong and fails to parse, nothing is cleared, granted or marked this time, and the log shows `[FirstJoin] 物品解析失败` (item parse failed). After fixing the config, the player still gets the rewards when rejoining within the first minute of play.
 
-Starting with KineticCore 26.11.26, rewards are parsed using the registries of the world that grants them. If you use a data pack enchantment in the reward config, load that data pack in each world that grants the reward. On NeoForge 1.21.1, you can return to the title screen and try the same reward in another new world within the same Minecraft session.
+Starting with KineticCore 26.11.26, rewards are parsed using the registries of the world that grants them. If you use a data pack enchantment in the reward config, load that data pack in each world that grants the reward. On NeoForge 1.21.1 and 26.1.2, you can return to the title screen and try the same reward in another new world within the same Minecraft session.
 
 ## Example
 
