@@ -402,4 +402,4 @@ Plain text choice rows include an outline in their normal state. Keep two GUI pi
 
 ## Pick a block in a structure preview
 
-In KineticCore 26.11.26.1, `KineticStructureView.blockAt(x, y)` returns the visible block in snapshot-local coordinates at full resolution. `cellAt(x, y)` also works on a reduced-detail snapshot. Use the snapshot scale to open that region at full resolution before changing an individual block. A visible interactive marker takes priority. A `PickListener` can receive the marker, cell, scale and original mouse input together at the press position. Existing two-argument listeners keep receiving marker clicks.
+In KineticCore 26.11.26, `KineticStructureView.blockAt(x, y)` returns the visible block in snapshot-local coordinates at full resolution. `cellAt(x, y)` also works on a reduced-detail snapshot. Use the snapshot scale to open that region at full resolution before changing an individual block. A visible interactive marker takes priority. A `PickListener` can receive the marker, cell, scale and original mouse input together at the press position. Existing two-argument listeners keep receiving marker clicks.

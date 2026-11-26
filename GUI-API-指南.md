@@ -402,4 +402,4 @@ private KineticCommandAssist assist;
 
 ## 在结构预览中点选方块
 
-从 KineticCore 26.11.26.1 起，`KineticStructureView.blockAt(x, y)` 在原始精度预览中返回可见方块的快照内坐标。`cellAt(x, y)` 也能定位缩略视图里的格子。可根据快照缩放比例打开该区域的原始精度视图，再修改其中一个方块。可交互标记优先被选中。`PickListener` 新重载会一起提供按下鼠标时的标记、格坐标、缩放比例和输入事件。原有双参数监听器可继续接收标记点击。
+从 KineticCore 26.11.26 起，`KineticStructureView.blockAt(x, y)` 在原始精度预览中返回可见方块的快照内坐标。`cellAt(x, y)` 也能定位缩略视图里的格子。可根据快照缩放比例打开该区域的原始精度视图，再修改其中一个方块。可交互标记优先被选中。`PickListener` 新重载会一起提供按下鼠标时的标记、格坐标、缩放比例和输入事件。原有双参数监听器可继续接收标记点击。
