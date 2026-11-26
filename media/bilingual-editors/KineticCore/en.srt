@@ -1,0 +1,11 @@
+1
+00:00:00,393 --> 00:00:03,773
+Use F6 to open the shared settings hub.
+
+2
+00:00:05,138 --> 00:00:08,068
+Use the appearance switch to try both layouts.
+
+3
+00:00:11,749 --> 00:00:16,339
+Search for TextStudio and open its settings right from the results.

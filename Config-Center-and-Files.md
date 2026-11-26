@@ -6,11 +6,9 @@
 
 Press F6 to open the shared configuration center. Switch between its two layouts, then type TextStudio and open the matching module directly from the results.
 
-![Switching the F6 configuration layout, searching for TextStudio and opening its module settings](https://raw.githubusercontent.com/wiki/JMK-39/KineticCore/media/tutorials-20261126/en.gif)
+![Switching the F6 configuration layout, searching for TextStudio and opening its module settings](https://raw.githubusercontent.com/wiki/JMK-39/KineticCore/media/bilingual-editors/KineticCore/en.gif)
 
-#### Narrated walkthrough
-
-https://github.com/user-attachments/assets/eccf966a-b432-4862-80fc-353d85fac637
+[Watch with English narration](https://raw.githubusercontent.com/wiki/JMK-39/KineticCore/media/bilingual-editors/KineticCore/en.mp4) · [Download English subtitles](https://raw.githubusercontent.com/wiki/JMK-39/KineticCore/media/bilingual-editors/KineticCore/en.srt)
 
 ## F6 config center
 
