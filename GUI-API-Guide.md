@@ -399,3 +399,7 @@ Item search index notifications update the percentage at the end of the loading 
 `ui.itemButton` includes the API checkerboard behind its 1.0-scale item icon. Custom workstation cards should call `KineticTheme.itemSlot` before drawing their icons. Native player-inventory and workstation recipe backgrounds keep their own slots. Back labels use white text.
 
 Plain text choice rows include an outline in their normal state. Keep two GUI pixels between rows; selection changes the outline while retaining the component's text colors.
+
+## Pick a block in a structure preview
+
+In KineticCore 26.11.26.1, `KineticStructureView.blockAt(x, y)` returns the visible block in snapshot-local coordinates at full resolution. `cellAt(x, y)` also works on a reduced-detail snapshot. Use the snapshot scale to open that region at full resolution before changing an individual block. A visible interactive marker takes priority. A `PickListener` can receive the marker, cell, scale and original mouse input together at the press position. Existing two-argument listeners keep receiving marker clicks.
