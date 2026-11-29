@@ -403,3 +403,23 @@ private KineticCommandAssist assist;
 ## 在结构预览中点选方块
 
 从 KineticCore 26.11.26 起，`KineticStructureView.blockAt(x, y)` 在原始精度预览中返回可见方块的快照内坐标。`cellAt(x, y)` 也能定位缩略视图里的格子。可根据快照缩放比例打开该区域的原始精度视图，再修改其中一个方块。可交互标记优先被选中。`PickListener` 新重载会一起提供按下鼠标时的标记、格坐标、缩放比例和输入事件。原有双参数监听器可继续接收标记点击。
+
+## 返回页面时保留结构预览镜头
+
+KineticCore 26.11.27 源码版本提供 `KineticStructureView.cameraState()` 和 `restoreCamera(state)`。把镜头状态保存在预览所属的页面上。在替换或释放控件之前捕获状态，并在重建同一结构、同一局部原点的预览时恢复。即使快照还在异步加载，也可以先还原镜头。
+
+```java
+var bookmark = oldView.cameraState();
+oldView.release();
+var nextView = ui.add(new KineticStructureView(x, y, width, height));
+nextView.restoreCamera(bookmark);
+// 异步加载完成后，回调可以直接调用 nextView.setSnapshot(snapshot)。
+```
+
+镜头状态包括水平角度、俯仰、缩放、观察目标，以及缓动动画当前显示的位置和倍率。目标位置以相对预览原点的原始方块坐标表示。切换结构或精细窗口时，应使用该视图自己的镜头状态，也可以调用 `resetView()` 显示默认全景。保存状态不会持有方块快照或渲染资源。
+
+预览获得焦点后，四个方向键沿屏幕方向移动镜头，按 → 可看到结构更靠右的部分。按住鼠标右键拖动时模型跟随指针，按住 Shift 可以加大步长。镜头倾斜或倒置时仍以屏幕方向为准，渲染和点击拾取使用同一镜头。如果页面需要在没有控件获得焦点时接受方向键，仅在 `focusedControl() == null` 时转发给 `view.panWithArrow(input)`。这样，编辑文本时可照常移动光标，选择下拉项时也可使用方向键。
+
+## 在世界中预览方块
+
+在世界渲染回调内，用 try-with-resources 打开 `KineticWorldRender.beginBlockAtlasBatch(context)`。向 `quad` 传入世界原点、三个方向的尺寸、ARGB 色值和四个顶点的数据。每个顶点含局部 XYZ 与图集 UV。资源包重载后，请从新图集重新获取 UV。

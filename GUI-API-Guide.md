@@ -403,3 +403,23 @@ Plain text choice rows include an outline in their normal state. Keep two GUI pi
 ## Pick a block in a structure preview
 
 In KineticCore 26.11.26, `KineticStructureView.blockAt(x, y)` returns the visible block in snapshot-local coordinates at full resolution. `cellAt(x, y)` also works on a reduced-detail snapshot. Use the snapshot scale to open that region at full resolution before changing an individual block. A visible interactive marker takes priority. A `PickListener` can receive the marker, cell, scale and original mouse input together at the press position. Existing two-argument listeners keep receiving marker clicks.
+
+## Keep a panned structure preview when a page reopens
+
+The 26.11.27 KineticCore source revision adds `KineticStructureView.cameraState()` and `restoreCamera(state)`. Keep the bookmark on the page that owns the preview. Capture it before replacing or releasing the widget, then give it to the replacement widget for the same structure and local origin. You can restore before the snapshot arrives.
+
+```java
+var bookmark = oldView.cameraState();
+oldView.release();
+var nextView = ui.add(new KineticStructureView(x, y, width, height));
+nextView.restoreCamera(bookmark);
+// The asynchronous preview callback can now call nextView.setSnapshot(snapshot).
+```
+
+The immutable bookmark contains yaw, pitch, zoom and the orbit target, including the values currently displayed during easing. Targets are in original blocks relative to the preview origin. A different structure or detail window has its own origin. Keep a separate bookmark for that view, or call `resetView()` to frame it from the default position. The bookmark holds no block snapshot or rendering resources.
+
+The four arrow keys move the camera in a focused preview. Right reveals more of the right side of the structure. Right-drag moves the model with the pointer. Hold Shift for a larger step. Panning follows the screen axes at the displayed zoom, including when the camera is tilted or upside down. The same camera drives rendering and picking. If a page also supports arrows when nothing is focused, forward `view.panWithArrow(input)` only when `focusedControl() == null`. This leaves text cursor movement and dropdown selection available while those controls have focus.
+
+## Preview block geometry in the world
+
+In a world render callback, open `KineticWorldRender.beginBlockAtlasBatch(context)` with try-with-resources. Each `quad` takes a world origin, three dimensions, an array of four local XYZ and atlas UV vertices, and an ARGB tint. Refresh the UVs after a resource-pack reload.
